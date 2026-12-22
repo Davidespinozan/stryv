@@ -156,6 +156,11 @@ mkdirSync(join(DIST, 'privacidad'), { recursive: true });
 mkdirSync(join(DIST, 'en', 'privacy'), { recursive: true });
 cpSync(join(ROOT, 'src/legal/privacidad.html'), join(DIST, 'privacidad/index.html'));
 cpSync(join(ROOT, 'src/legal/privacy.html'), join(DIST, 'en/privacy/index.html'));
+// Conectar WhatsApp: la página de STRYV que abre el registro de Meta para los sistemas de los clientes (no va al sitemap; noindex).
+// El módulo se publica como .js para que se sirva con tipo JavaScript; las pruebas (conectar.test.mjs) no se publican.
+mkdirSync(join(DIST, 'conectar', 'whatsapp'), { recursive: true });
+cpSync(join(ROOT, 'src/conectar/whatsapp.html'), join(DIST, 'conectar/whatsapp/index.html'));
+cpSync(join(ROOT, 'src/conectar/conectar.mjs'), join(DIST, 'conectar/whatsapp/conectar.js'));
 // assets/videos/ son los originales viejos (cientos de MB) que la página ya no usa: no se publican.
 cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true, filter: p => !p.startsWith(join(ROOT, 'assets', 'videos')) });
 console.log(report.join('\n') + '\nsitemap.xml · robots.txt · assets/ → dist/');
